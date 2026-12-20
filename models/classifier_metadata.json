@@ -1,0 +1,24 @@
+{
+  "model_type": "random_forest",
+  "n_estimators": 220,
+  "classes": [
+    "comm_interruption",
+    "excessive_current",
+    "memory_anomaly",
+    "nominal",
+    "processor_hang",
+    "sensor_drift",
+    "temperature_excursion",
+    "unresponsive_node",
+    "voltage_drop"
+  ],
+  "metrics_test_set": {
+    "overall_accuracy": 0.9974,
+    "macro_f1": 0.9935,
+    "fault_only_accuracy": 0.9835,
+    "subsystem_isolation_accuracy": 0.9835,
+    "train_runs": 52,
+    "test_runs": 34,
+    "test_samples": 6120
+  }
+}

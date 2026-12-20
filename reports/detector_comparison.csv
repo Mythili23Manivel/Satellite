@@ -1,0 +1,4 @@
+model,threshold,precision,recall,f1_score,false_alarm_rate,roc_auc
+isolation_forest,-0.00405,0.7157,0.5211,0.6031,0.039,0.8829
+one_class_svm,1.94098,0.9311,0.9598,0.9452,0.0134,0.9892
+lof,0.55328,0.9322,0.9485,0.9403,0.013,0.9903

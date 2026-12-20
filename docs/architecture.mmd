@@ -1,0 +1,62 @@
+flowchart TB
+    subgraph ZONE_A["ZONE A: Onboard CubeSat Subsystem Functions (Target Flight-Like Architecture)"]
+        EPS["EPS Subsystem\n(Bus V, Bus I)"]
+        THM["Thermal Subsystem\n(Bat Temp, PCB Temp)"]
+        COM["Communication Subsystem\n(RSSI, Packet Loss)"]
+        SEN["Sensor / Payload Subsystem\n(Reading, Heartbeat)"]
+        OBC["OBC Resources\n(CPU, SRAM)"]
+    end
+
+    subgraph ZONE_B["ZONE B: Laboratory Hardware Emulation (Current SIL / Planned HIL)"]
+        SIM["Telemetry Source\nCurrent: Python Simulator\nPlanned: ESP32 Emulator + Sensors"]
+        FI["Controlled Fault Injector\n8 Distinct Fault Scenarios"]
+        ACQ["Telemetry Acquisition\nCurrent: DataFrame / Ring Buffer\nPlanned: UART/I2C/SPI + CRC-16"]
+        FEAT["Causal Feature Extraction\nNominal Z-Scores + Rolling Window"]
+        SIM --> ACQ
+        FI -.->|Injects Fault| SIM
+        ACQ --> FEAT
+    end
+
+    subgraph ZONE_C["ZONE C: Ground / AI Evaluation & Safety Control"]
+        AD["AI Anomaly Detection (ADVISORY)\nIsolation Forest (Primary)\nOne-Class SVM & LOF (Benchmarks)"]
+        ISO["Fault Isolation (ADVISORY)\nRandom Forest Classifier\n+ Signature Rule Corroboration"]
+        DASH["Streamlit SIL Mission Console\nTelemetry, Alerts, Logs, Metrics"]
+        EVAL["Evaluation Suite\nPrecision, Recall, F1, FPR, MTTR"]
+    end
+
+    subgraph SAFETY["DETERMINISTIC SAFETY-CONSTRAINED RECOVERY LAYER"]
+        GATE["Safety-Constrained Recovery Manager\n1. Persistence Check (N=3)\n2. Critical Brownout Guard\n3. Confidence Threshold (>=0.55)\n4. Retry Limit (max 2) & Cooldown (6s)\n5. Predefined Policy Whitelist"]
+        EXEC["Simulated Recovery Execution\nSTRICTLY SIMULATION_DRY_RUN\n(No Physical Hardware Control)"]
+        VER["Recovery Verification\nPost-Recovery Observation Window\n(6 Subsequent Frames)"]
+        NORM["Return to Normal Operation"]
+        SAFE["Escalate to SAFE MODE\nMinimal Power / Operator Review"]
+
+        GATE -->|Approved Policy Action| EXEC
+        EXEC --> VER
+        VER -->|Resolved & Healthy| NORM
+        VER -->|Failed / Retries Exhausted| SAFE
+        GATE -->|Critical Brownout / Unisolated| SAFE
+    end
+
+    EPS & THM & COM & SEN & OBC -.->|Modelled By| SIM
+    FEAT --> AD
+    AD -->|Anomaly Score & Flag| ISO
+    AD -.->|Advisory Flag Only| GATE
+    ISO -.->|Advisory Fault & Subsystem| GATE
+    VER -.->|Feedback Telemetry| ACQ
+    EXEC -.->|Clear Fault in Sim| FI
+    ACQ --> DASH
+    AD --> DASH
+    ISO --> DASH
+    GATE --> DASH
+    VER --> DASH
+    DASH --> EVAL
+
+    classDef advisory fill:#1e3a5f,stroke:#38bdf8,stroke-width:2px,color:#f1f5f9
+    classDef safety fill:#3f2a1d,stroke:#eab308,stroke-width:2px,color:#fef3c7
+    classDef safe fill:#4c1d24,stroke:#ef4444,stroke-width:2px,color:#fee2e2
+    classDef ok fill:#143829,stroke:#22c55e,stroke-width:2px,color:#dcfce7
+    class AD,ISO advisory
+    class GATE,EXEC,VER safety
+    class SAFE safe
+    class NORM ok

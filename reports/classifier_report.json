@@ -1,0 +1,69 @@
+{
+  "nominal": {
+    "precision": 0.9969022265246854,
+    "recall": 1.0,
+    "f1-score": 0.9984487104905954,
+    "support": 5149.0
+  },
+  "voltage_drop": {
+    "precision": 1.0,
+    "recall": 0.9692307692307692,
+    "f1-score": 0.984375,
+    "support": 130.0
+  },
+  "excessive_current": {
+    "precision": 1.0,
+    "recall": 0.9918032786885246,
+    "f1-score": 0.9958847736625515,
+    "support": 122.0
+  },
+  "temperature_excursion": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 114.0
+  },
+  "sensor_drift": {
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "f1-score": 0.9629629629629629,
+    "support": 154.0
+  },
+  "comm_interruption": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 100.0
+  },
+  "processor_hang": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 105.0
+  },
+  "memory_anomaly": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 121.0
+  },
+  "unresponsive_node": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 125.0
+  },
+  "accuracy": 0.9973856209150327,
+  "macro avg": {
+    "precision": 0.9996558029471873,
+    "recall": 0.9877339418323025,
+    "f1-score": 0.9935190496795678,
+    "support": 6120.0
+  },
+  "weighted avg": {
+    "precision": 0.9973937196692165,
+    "recall": 0.9973856209150327,
+    "f1-score": 0.9973489214050986,
+    "support": 6120.0
+  }
+}

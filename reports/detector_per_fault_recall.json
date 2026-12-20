@@ -1,0 +1,10 @@
+{
+  "comm_interruption": 0.96,
+  "excessive_current": 0.4754,
+  "memory_anomaly": 0.8512,
+  "processor_hang": 0.8762,
+  "sensor_drift": 0.1623,
+  "temperature_excursion": 0.5175,
+  "unresponsive_node": 0.344,
+  "voltage_drop": 0.2308
+}

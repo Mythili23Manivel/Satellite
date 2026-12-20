@@ -1,0 +1,10 @@
+,nominal,voltage_drop,excessive_current,temperature_excursion,sensor_drift,comm_interruption,processor_hang,memory_anomaly,unresponsive_node
+nominal,5149,0,0,0,0,0,0,0,0
+voltage_drop,4,126,0,0,0,0,0,0,0
+excessive_current,1,0,121,0,0,0,0,0,0
+temperature_excursion,0,0,0,114,0,0,0,0,0
+sensor_drift,11,0,0,0,143,0,0,0,0
+comm_interruption,0,0,0,0,0,100,0,0,0
+processor_hang,0,0,0,0,0,0,105,0,0
+memory_anomaly,0,0,0,0,0,0,0,121,0
+unresponsive_node,0,0,0,0,0,0,0,0,125
