@@ -196,8 +196,8 @@ CubeSat-AI-FDIR/
 ## 14. Installation Instructions (Windows PowerShell)
 
 ```powershell
-git clone https://github.com/<your-username>/CubeSat-AI-FDIR.git
-cd CubeSat-AI-FDIR
+git clone https://github.com/Mythili23Manivel/Satellite.git
+cd Satellite
 
 python -m venv venv
 venv\Scripts\activate
@@ -304,7 +304,7 @@ Proposed grant budget: **₹4,00,000** · Full roadmap: [docs/six_month_roadmap.
 
 ```powershell
 # Create an empty repository named "CubeSat-AI-FDIR" on GitHub, then run:
-git remote add origin https://github.com/<your-username>/CubeSat-AI-FDIR.git
+git remote add origin https://github.com/Mythili23Manivel/Satellite.git
 git branch -M main
 git push -u origin main
 ```
