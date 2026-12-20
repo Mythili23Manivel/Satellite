@@ -181,7 +181,7 @@ def build_fault_detection_demo() -> None:
         ],
     )
 
-    gs = fig.add_gridspec(2, 2, left=0.055, right=0.965, top=0.79, bottom=0.08, wspace=0.22, hspace=0.34)
+    gs = fig.add_gridspec(2, 2, left=0.06, right=0.965, top=0.79, bottom=0.11, wspace=0.25, hspace=0.34)
     ax1 = fig.add_subplot(gs[0, 0])
     ax1.plot(df["step"], df["comm_rssi_dbm"], color=BLUE, lw=2.0, label="RSSI (dBm)")
     ax1.axvspan(25, df["step"].max(), color=RED, alpha=0.14, label="Fault Active")
@@ -212,8 +212,8 @@ def build_fault_detection_demo() -> None:
     vals = [v * 100.0 for _, v in probs]
     cols = [RED if k == iso.predicted_fault.value else (GREEN if k == "nominal" else BLUE) for k, _ in probs]
     ax4.barh(labels[::-1], vals[::-1], color=cols[::-1])
-    _style_ax(ax4, "Random Forest Class Probabilities (Latest Frame)", "Probability (%)")
-    ax4.set_xlim(0, 108)
+    _style_ax(ax4, "Random Forest Class Probabilities (Latest Frame)", "")
+    ax4.set_xlim(0, 110)
     ax4.set_xlabel("Probability (%)", color=MUTED, fontsize=8.5)
     for idx, v in enumerate(vals[::-1]):
         if v >= 1.0:
@@ -257,7 +257,7 @@ def build_recovery_demo() -> None:
         GREEN,
     )
 
-    gs = fig.add_gridspec(2, 2, left=0.055, right=0.965, top=0.86, bottom=0.09, wspace=0.18, hspace=0.36)
+    gs = fig.add_gridspec(2, 2, left=0.055, right=0.965, top=0.86, bottom=0.11, wspace=0.18, hspace=0.36)
 
     # Top-left: Recoverable Packet Loss
     ax1 = fig.add_subplot(gs[0, 0])

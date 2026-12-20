@@ -208,6 +208,7 @@ class FDIRPipeline:
             )
 
         # 4. Recovery Verification update (for previously executed action)
+        executed_action: Optional[RecoveryAction] = None
         verification_event = self.verifier.update(
             step=step_num,
             sample=numeric_sample,
@@ -233,10 +234,10 @@ class FDIRPipeline:
                 step=step_num,
             )
             if esc_decision is not None and esc_decision.action == RecoveryAction.SAFE_MODE:
+                executed_action = RecoveryAction.SAFE_MODE
                 self._execute_simulated_recovery(esc_decision, anomaly.anomaly_score)
 
         # 5. Safety-Constrained Deterministic Recovery Decision
-        executed_action: Optional[RecoveryAction] = None
         if self.enable_auto_recovery:
             decision = self.recovery_manager.evaluate(
                 step=step_num,
